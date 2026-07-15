@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Summa Dis Summa Dat"
+version = "1.0.0"
+id = "artifacts/summa-dis-summa-dat"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21539
+
+[services.development]
+run = "pnpm --filter @workspace/summa-dis-summa-dat run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/summa-dis-summa-dat", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/summa-dis-summa-dat/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21539"
+BASE_PATH = "/"
