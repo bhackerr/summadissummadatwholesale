@@ -3,6 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/home';
+import Admin from '@/pages/admin';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -13,14 +14,21 @@ function Router() {
   return (
     <div className="flex flex-col min-h-[100dvh] relative">
       <div className="fixed inset-0 z-50 pointer-events-none bg-noise"></div>
-      <Navbar />
-      <main className="flex-1">
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route component={NotFound} />
-        </Switch>
-      </main>
-      <Footer />
+      <Switch>
+        <Route path="/admin">
+          <Admin />
+        </Route>
+        <Route>
+          <Navbar />
+          <main className="flex-1">
+            <Switch>
+              <Route path="/" component={Home} />
+              <Route component={NotFound} />
+            </Switch>
+          </main>
+          <Footer />
+        </Route>
+      </Switch>
     </div>
   );
 }

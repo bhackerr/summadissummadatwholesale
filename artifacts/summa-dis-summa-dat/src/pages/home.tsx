@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { HeartHandshake, ChefHat, Truck, Award } from 'lucide-react';
+import { useCreateApplication } from '@workspace/api-client-react';
 
 import logo from '@assets/logo_no_bg.png';
 import redBox from '@assets/413602CB-0860-4E55-B4C5-58946E3AFC3E_1784139359841.png';
@@ -10,6 +12,40 @@ import blackBox from '@assets/335426B4-0DB4-4155-9371-05F5B789EC54_1784139359841
 import packagingSpread from '@assets/AC5132BE-9BAB-4BE5-86C0-F3CDCF7FCBF5_1784139359841.png';
 
 export default function Home() {
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    businessName: '',
+    email: '',
+    phone: '',
+    message: ''
+  });
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+
+  const createApplication = useCreateApplication();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitStatus('idle');
+    createApplication.mutate({
+      data: {
+        name: `${formData.firstName} ${formData.lastName}`.trim(),
+        businessName: formData.businessName,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message
+      }
+    }, {
+      onSuccess: () => {
+        setSubmitStatus('success');
+        setFormData({ firstName: '', lastName: '', businessName: '', email: '', phone: '', message: '' });
+      },
+      onError: () => {
+        setSubmitStatus('error');
+      }
+    });
+  };
+
   return (
     <div className="w-full overflow-x-hidden font-sans">
       
@@ -261,39 +297,93 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubmit}
           >
+            {submitStatus === 'success' && (
+              <div className="bg-primary/10 border border-primary p-4 rounded-md text-center">
+                <p className="text-primary font-medium">Thank you! We'll be in touch soon.</p>
+              </div>
+            )}
+            {submitStatus === 'error' && (
+              <div className="bg-destructive/10 border border-destructive p-4 rounded-md text-center">
+                <p className="text-destructive font-medium">Something went wrong. Please try again.</p>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">First Name</label>
-                <Input placeholder="John" className="h-12 bg-card border-border" />
+                <Input 
+                  placeholder="John" 
+                  className="h-12 bg-card border-border"
+                  value={formData.firstName}
+                  onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                  required
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">Last Name</label>
-                <Input placeholder="Doe" className="h-12 bg-card border-border" />
+                <Input 
+                  placeholder="Doe" 
+                  className="h-12 bg-card border-border"
+                  value={formData.lastName}
+                  onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                  required
+                />
               </div>
             </div>
             
             <div className="space-y-2">
               <label className="text-sm font-medium text-foreground">Business Name</label>
-              <Input placeholder="Your Company LLC" className="h-12 bg-card border-border" />
+              <Input 
+                placeholder="Your Company LLC" 
+                className="h-12 bg-card border-border"
+                value={formData.businessName}
+                onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
+                required
+              />
             </div>
 
             <div className="space-y-2">
               <label className="text-sm font-medium text-foreground">Email Address</label>
-              <Input type="email" placeholder="john@company.com" className="h-12 bg-card border-border" />
+              <Input 
+                type="email" 
+                placeholder="john@company.com" 
+                className="h-12 bg-card border-border"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-foreground">Phone Number (Optional)</label>
+              <Input 
+                type="tel" 
+                placeholder="(555) 123-4567" 
+                className="h-12 bg-card border-border"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              />
             </div>
 
             <div className="space-y-2">
               <label className="text-sm font-medium text-foreground">Tell us about your business</label>
               <Textarea 
                 placeholder="We run a chain of grocery stores in the Southeast..." 
-                className="min-h-[120px] bg-card border-border resize-none" 
+                className="min-h-[120px] bg-card border-border resize-none"
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                required
               />
             </div>
 
-            <Button type="submit" className="w-full h-14 text-lg font-bold bg-primary hover:bg-primary/90 mt-4 rounded-md">
-              Submit Inquiry
+            <Button 
+              type="submit" 
+              className="w-full h-14 text-lg font-bold bg-primary hover:bg-primary/90 mt-4 rounded-md"
+              disabled={createApplication.isPending}
+            >
+              {createApplication.isPending ? 'Submitting...' : 'Submit Inquiry'}
             </Button>
           </motion.form>
         </div>
