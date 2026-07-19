@@ -1,10 +1,6 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Mail, Instagram, Facebook, HeartHandshake, ChefHat, Truck, Award } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { HeartHandshake, ChefHat, Truck, Award } from 'lucide-react';
-import { useCreateApplication } from '@workspace/api-client-react';
 
 import logo from '@assets/logo_no_bg.png';
 import redBox from '@assets/413602CB-0860-4E55-B4C5-58946E3AFC3E_1784139359841.png';
@@ -12,39 +8,6 @@ import blackBox from '@assets/335426B4-0DB4-4155-9371-05F5B789EC54_1784139359841
 import packagingSpread from '@assets/AC5132BE-9BAB-4BE5-86C0-F3CDCF7FCBF5_1784139359841.png';
 
 export default function Home() {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    businessName: '',
-    email: '',
-    phone: '',
-    message: ''
-  });
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
-  const createApplication = useCreateApplication();
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitStatus('idle');
-    createApplication.mutate({
-      data: {
-        name: `${formData.firstName} ${formData.lastName}`.trim(),
-        businessName: formData.businessName,
-        email: formData.email,
-        phone: formData.phone,
-        message: formData.message
-      }
-    }, {
-      onSuccess: () => {
-        setSubmitStatus('success');
-        setFormData({ firstName: '', lastName: '', businessName: '', email: '', phone: '', message: '' });
-      },
-      onError: () => {
-        setSubmitStatus('error');
-      }
-    });
-  };
 
   return (
     <div className="w-full overflow-x-hidden font-sans">
@@ -255,7 +218,7 @@ export default function Home() {
           
           <div className="space-y-12">
             {[
-              { step: "01", title: "Apply for an Account", desc: "Fill out the wholesale inquiry form below with your business details." },
+              { step: "01", title: "Reach Out", desc: "Send us an email or DM us on social media to get the conversation started." },
               { step: "02", title: "Review & Approval", desc: "Our team will review your application and provide access to wholesale pricing." },
               { step: "03", title: "Place Your Order", desc: "Order cases or pallets directly through your dedicated rep." },
               { step: "04", title: "We Ship Direct", desc: "Fast, reliable shipping right to your warehouse or retail location." }
@@ -281,111 +244,52 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. CONTACT / APPLY */}
+      {/* 6. CONTACT */}
       <section id="contact" className="py-24 bg-card border-t border-border">
-        <div className="container mx-auto px-6 md:px-12 max-w-3xl">
-          <div className="text-center mb-12">
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">Apply for Wholesale</h2>
-            <p className="text-muted-foreground text-lg">
-              Ready to bring Nay's Kitchen to your customers? Fill out the form below and our team will get back to you.
-            </p>
-          </div>
-
-          <motion.form 
-            className="space-y-6 bg-background p-8 md:p-10 rounded-2xl border border-border shadow-xl"
+        <div className="container mx-auto px-6 md:px-12 max-w-3xl text-center">
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            onSubmit={handleSubmit}
           >
-            {submitStatus === 'success' && (
-              <div className="bg-primary/10 border border-primary p-4 rounded-md text-center">
-                <p className="text-primary font-medium">Thank you! We'll be in touch soon.</p>
-              </div>
-            )}
-            {submitStatus === 'error' && (
-              <div className="bg-destructive/10 border border-destructive p-4 rounded-md text-center">
-                <p className="text-destructive font-medium">Something went wrong. Please try again.</p>
-              </div>
-            )}
+            <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">Get In Touch</h2>
+            <p className="text-muted-foreground text-lg mb-14">
+              Ready to bring Nay's Kitchen to your customers? Reach out and we'll get back to you.
+            </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground">First Name</label>
-                <Input 
-                  placeholder="John" 
-                  className="h-12 bg-card border-border"
-                  value={formData.firstName}
-                  onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground">Last Name</label>
-                <Input 
-                  placeholder="Doe" 
-                  className="h-12 bg-card border-border"
-                  value={formData.lastName}
-                  onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                  required
-                />
-              </div>
-            </div>
-            
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">Business Name</label>
-              <Input 
-                placeholder="Your Company LLC" 
-                className="h-12 bg-card border-border"
-                value={formData.businessName}
-                onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                required
-              />
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <a
+                href="mailto:nayssummadissummadat@gmail.com"
+                className="flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-xl font-bold text-lg hover:bg-primary/90 transition-colors w-full sm:w-auto justify-center"
+              >
+                <Mail className="w-5 h-5" />
+                Email Us
+              </a>
+              <a
+                href="https://www.instagram.com/nayssummadissummadat"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 bg-background border border-border text-foreground px-8 py-4 rounded-xl font-bold text-lg hover:bg-border/30 transition-colors w-full sm:w-auto justify-center"
+              >
+                <Instagram className="w-5 h-5" />
+                Instagram
+              </a>
+              <a
+                href="https://www.facebook.com/nayssummadissummadat"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 bg-background border border-border text-foreground px-8 py-4 rounded-xl font-bold text-lg hover:bg-border/30 transition-colors w-full sm:w-auto justify-center"
+              >
+                <Facebook className="w-5 h-5" />
+                Facebook
+              </a>
             </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">Email Address</label>
-              <Input 
-                type="email" 
-                placeholder="john@company.com" 
-                className="h-12 bg-card border-border"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                required
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">Phone Number (Optional)</label>
-              <Input 
-                type="tel" 
-                placeholder="(555) 123-4567" 
-                className="h-12 bg-card border-border"
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-foreground">Tell us about your business</label>
-              <Textarea 
-                placeholder="We run a chain of grocery stores in the Southeast..." 
-                className="min-h-[120px] bg-card border-border resize-none"
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                required
-              />
-            </div>
-
-            <Button 
-              type="submit" 
-              className="w-full h-14 text-lg font-bold bg-primary hover:bg-primary/90 mt-4 rounded-md"
-              disabled={createApplication.isPending}
-            >
-              {createApplication.isPending ? 'Submitting...' : 'Submit Inquiry'}
-            </Button>
-          </motion.form>
+            <p className="mt-10 text-muted-foreground text-sm">
+              nayssummadissummadat@gmail.com
+            </p>
+          </motion.div>
         </div>
       </section>
 
