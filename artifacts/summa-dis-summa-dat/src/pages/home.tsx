@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Mail, Instagram, Facebook, HeartHandshake, ChefHat, Truck, Award } from 'lucide-react';
+import { Mail, Instagram, Phone, HeartHandshake, ChefHat, Truck, Award } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 import logo from '@assets/logo_no_bg.png';
@@ -267,7 +267,7 @@ export default function Home() {
                 Email Us
               </a>
               <a
-                href="https://www.instagram.com/nayssummadissummadat"
+                href="https://www.instagram.com/summadisummadat_nayskitchen"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 bg-background border border-border text-foreground px-8 py-4 rounded-xl font-bold text-lg hover:bg-border/30 transition-colors w-full sm:w-auto justify-center"
@@ -276,13 +276,11 @@ export default function Home() {
                 Instagram
               </a>
               <a
-                href="https://www.facebook.com/nayssummadissummadat"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="tel:+17744370594"
                 className="flex items-center gap-3 bg-background border border-border text-foreground px-8 py-4 rounded-xl font-bold text-lg hover:bg-border/30 transition-colors w-full sm:w-auto justify-center"
               >
-                <Facebook className="w-5 h-5" />
-                Facebook
+                <Phone className="w-5 h-5" />
+                Call Us
               </a>
             </div>
 
