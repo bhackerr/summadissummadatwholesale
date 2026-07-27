@@ -107,7 +107,7 @@ export default function Home() {
               transition={{ duration: 0.7 }}
             >
               <img 
-                src="/spices-macro.jpg" 
+                src="/unnamed.jpg" 
                 alt="Premium Spice Blends" 
                 className="w-full h-full object-cover"
               />
@@ -267,7 +267,7 @@ export default function Home() {
                 Email Us
               </a>
               <a
-                href="https://www.instagram.com/summadisummadat_nayskitchen"
+                href="https://www.instagram.com/summadissummadat_kitchen?igsh=MTI5dmNsYjZ0ZTRkaQ=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 bg-background border border-border text-foreground px-8 py-4 rounded-xl font-bold text-lg hover:bg-border/30 transition-colors w-full sm:w-auto justify-center"

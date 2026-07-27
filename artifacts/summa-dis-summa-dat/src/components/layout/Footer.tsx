@@ -28,7 +28,7 @@ export function Footer() {
               <ul className="space-y-3 text-muted-foreground text-sm">
                 <li>Wholesale Inquiries</li>
                 <li>hello@summadissummadat.com</li>
-                <li>1-800-555-FOOD</li>
+                <li>1-774-437-0594</li>
               </ul>
             </div>
           </div>
